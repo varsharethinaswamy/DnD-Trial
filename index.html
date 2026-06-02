@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dungeons &amp; Dragons — Claude is your DM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== TITLE SCREEN ===== -->
+    <section id="title-screen" class="screen active">
+      <div class="ornament">✦ ✦ ✦</div>
+      <h1 class="game-title">Dungeons<br>&amp; Dragons</h1>
+      <p class="subtitle">A Tale of Peril &amp; Glory</p>
+      <div class="divider"></div>
+      <p class="flavor">Claude is your Dungeon Master. Forge a hero, and step into the unknown.</p>
+
+      <div class="player-select-wrap">
+        <p class="form-label center">How many adventurers?</p>
+        <div class="player-select">
+          <div class="choice-card selected" data-players="1">
+            <span class="cc-title">Solo</span>
+            <span class="cc-sub">One brave hero</span>
+          </div>
+          <div class="choice-card" data-players="2">
+            <span class="cc-title">Duo</span>
+            <span class="cc-sub">Two companions</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="to-char-btn">Begin the Journey</button>
+    </section>
+
+    <!-- ===== CHARACTER CREATION ===== -->
+    <section id="char-screen" class="screen">
+      <h2 class="screen-title">⚔ Character Creation</h2>
+
+      <div class="player-tabs" id="player-tabs">
+        <button class="ptab active" data-tab="1">Player 1</button>
+        <button class="ptab hidden" data-tab="2">Player 2</button>
+      </div>
+
+      <div class="char-form">
+        <div class="form-row">
+          <div class="form-group grow">
+            <label class="form-label">Character Name</label>
+            <input type="text" class="form-input" id="char-name" placeholder="e.g. Aldric Stonehaven" maxlength="40" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Class</label>
+            <select class="form-select" id="char-class">
+              <option>Fighter</option><option>Wizard</option><option>Rogue</option>
+              <option>Cleric</option><option>Ranger</option><option>Barbarian</option>
+              <option>Paladin</option><option>Bard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Race</label>
+            <select class="form-select" id="char-race">
+              <option>Human</option><option>Elf</option><option>Dwarf</option>
+              <option>Halfling</option><option>Half-Orc</option><option>Tiefling</option>
+              <option>Dragonborn</option><option>Gnome</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Background</label>
+            <select class="form-select" id="char-bg">
+              <option>Soldier</option><option>Criminal</option><option>Noble</option>
+              <option>Sage</option><option>Outlander</option><option>Acolyte</option>
+              <option>Folk Hero</option><option>Hermit</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="stat-header">
+            <label class="form-label">Ability Scores</label>
+            <button class="roll-btn" id="roll-stats-btn">🎲 Roll Stats</button>
+          </div>
+          <div class="stat-grid" id="stat-grid"></div>
+          <p class="stat-hint">Roll uses the classic 4d6, drop the lowest.</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-sec" id="char-back-btn">← Back</button>
+        <button class="btn-primary" id="char-next-btn">Next →</button>
+      </div>
+    </section>
+
+    <!-- ===== GAME SCREEN ===== -->
+    <section id="game-screen" class="screen">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div class="game-main">
+        <div class="story-area" id="story"></div>
+        <div class="input-area">
+          <div class="active-badge" id="active-badge"></div>
+          <div class="quick-actions">
+            <button class="qa" data-action="I look around carefully.">Look around</button>
+            <button class="qa" data-action="I attack!">Attack!</button>
+            <button class="qa" data-action="I try to sneak past unnoticed.">Sneak</button>
+            <button class="qa" data-action="I check my inventory.">Inventory</button>
+            <button class="qa" data-action="I try to persuade them.">Persuade</button>
+            <button class="qa" data-action="I search the area for traps or secrets.">Search</button>
+          </div>
+          <div class="input-row">
+            <textarea class="action-input" id="action-input" placeholder="What do you do?" rows="1"></textarea>
+            <button class="send-btn" id="send-btn">Act</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
